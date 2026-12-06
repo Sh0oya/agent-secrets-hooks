@@ -1,0 +1,15 @@
+{
+  "session_id": "{{SESSION}}",
+  "transcript_path": "/tmp/transcript.jsonl",
+  "cwd": "/home/dev/app",
+  "permission_mode": "default",
+  "hook_event_name": "PreSkillShellCommand",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "cat .env"
+  },
+  "tool_use_id": "toolu_fixture",
+  "command_name": "deploy",
+  "command_source": "projectSettings",
+  "invoked_by": "user"
+}

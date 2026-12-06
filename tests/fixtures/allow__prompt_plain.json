@@ -1,0 +1,8 @@
+{
+  "session_id": "{{SESSION}}",
+  "transcript_path": "/tmp/none.jsonl",
+  "cwd": "/home/dev/app",
+  "permission_mode": "default",
+  "hook_event_name": "UserPromptSubmit",
+  "prompt": "Refactor the login handler and add tests."
+}

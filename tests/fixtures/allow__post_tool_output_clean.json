@@ -1,0 +1,17 @@
+{
+  "session_id": "{{SESSION}}",
+  "transcript_path": "/tmp/none.jsonl",
+  "cwd": "/home/dev/app",
+  "permission_mode": "default",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "npm test"
+  },
+  "tool_response": {
+    "stdout": "42 passing",
+    "stderr": "",
+    "interrupted": false,
+    "isImage": false
+  }
+}

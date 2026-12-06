@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+type: software
+title: agent-secrets-hooks
+abstract: >-
+  Claude Code hooks that let an AI coding agent see environment variable names,
+  not their values. They block tool calls that would print a secret (cat .env,
+  printenv, vercel env pull and their workarounds) and tell the agent which
+  names-only command to run instead.
+authors:
+  - given-names: Mathieu
+    family-names: Haye
+    website: https://mathieuhaye.fr
+repository-code: https://github.com/Sh0oya/agent-secrets-hooks
+license: MIT
+version: 0.1.0
+keywords:
+  - claude-code
+  - hooks
+  - secrets
+  - dotenv
+  - environment-variables
+  - ai-agents
+  - security
