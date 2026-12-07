@@ -105,8 +105,11 @@ def test_invalid_json_fails_closed_on_policy_events():
     assert hook.run("user-prompt-submit", "{not json") == ("", 0)
 
 
-def _run_wrapper(wrapper: Path, args: list[str], stdin: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(wrapper), *args], input=stdin.encode(), capture_output=True, timeout=30)
+def _run_wrapper(wrapper: Path, args: list[str], stdin: str, *, no_site: bool = False) -> subprocess.CompletedProcess:
+    # -I -S hides site-packages, so a pip-installed copy of the package cannot be imported.
+    flags = ["-I", "-S"] if no_site else []
+    command = [sys.executable, *flags, str(wrapper), *args]
+    return subprocess.run(command, input=stdin.encode(), capture_output=True, timeout=30)
 
 
 def test_repo_wrapper_matches_installed_wrapper():
@@ -126,10 +129,10 @@ def test_broken_install_blocks_policy_events(tmp_path):
     lonely.parent.mkdir()
     lonely.write_text(WRAPPER_SOURCE, encoding="utf-8")
     stdin = fill((FIXTURES / "allow__bash_normal_work.json").read_text(encoding="utf-8"))
-    env_free = _run_wrapper(lonely, ["hook", "pre-tool-use"], stdin)
+    env_free = _run_wrapper(lonely, ["hook", "pre-tool-use"], stdin, no_site=True)
     assert env_free.returncode == 2
     # Advisory events fail open (exit 1 is a non-blocking error in Claude Code).
-    assert _run_wrapper(lonely, ["hook", "user-prompt-submit"], "{}").returncode == 1
+    assert _run_wrapper(lonely, ["hook", "user-prompt-submit"], "{}", no_site=True).returncode == 1
 
 
 def test_check_cli(capsys):
