@@ -1,5 +1,7 @@
 # agent-secrets-hooks
 
+Claude Code keeps running `npm start` with your `.env`; these hooks stop the commands that would print its values into the chat.
+
 [![CI](https://github.com/Sh0oya/agent-secrets-hooks/actions/workflows/ci.yml/badge.svg)](https://github.com/Sh0oya/agent-secrets-hooks/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
@@ -10,6 +12,10 @@
 An agent that only needs to know whether `STRIPE_API_KEY` exists almost never needs the key itself. Commands like `printenv`, `cat .env`, or `vercel env pull` still write every value into the session transcript. Asking the model to “be careful with `.env` files” does not hold: it can go through `grep`, `python -c`, or a `while read` loop.
 
 Inspired by [Jimmy Hackett (@j1mmyhackett)](https://x.com/j1mmyhackett/status/2127765941970719056). This is an independent reimplementation of the idea, not a copy of that repository.
+
+![Five Bash tool calls checked by the hook: cat .env, printenv and vercel env pull are denied; source .env && npm start and vercel env ls are allowed. Below, the message the agent gets for cat .env, with a names-only alternative.](https://raw.githubusercontent.com/Sh0oya/agent-secrets-hooks/main/docs/images/hook-decisions.png)
+
+<sub>Real decisions from `agent-secrets-hooks check` for five Bash tool calls, and the message the agent gets back for `cat .env`.</sub>
 
 ## Quick start
 
@@ -175,7 +181,7 @@ The detection modules (`agent_secrets_hooks/detect.py`, `programs.py` and `shell
 
 ## Related tools
 
-Two other tools for AI coding agents, by the same author:
+Part of a set of three small tools for AI coding agents, by the same author. The other two:
 
 - [mcp-contract-ci](https://github.com/Sh0oya/mcp-contract-ci): fail a pull request when an MCP server's tool contract (names and schemas) regresses.
 - [agent-stack-lint](https://github.com/Sh0oya/agent-stack-lint): read-only lint for Claude Code, Cursor and Codex config (duplicate MCP servers, unused skills, contradicting rules, stale paths).
